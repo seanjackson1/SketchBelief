@@ -1,0 +1,37 @@
+run_id: g_spatial_gating
+is_synthetic_fixture: false
+backend: diffusers_controlnet
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: artifacts/manifests/fscoco_eval_cohort.jsonl
+output_dir: artifacts/runs/g_spatial_gating
+expected_cohort_size: 200
+
+base_model_id: stable-diffusion-v1-5/stable-diffusion-v1-5
+base_revision: main
+controlnet_id: lllyasviel/control_v11p_sd15_scribble
+controlnet_revision: main
+local_files_only: true
+scheduler: unipc
+
+device: cuda:0
+dtype: float16
+resolution: 512
+global_seed: 42
+seeds_per_sketch: 1
+num_inference_steps: 20
+guidance_scale: 7.5
+controlnet_conditioning_scale: 1.15
+prompt_regime: generic_template
+prompt_template: "a photo, natural lighting, realistic"
+negative_prompt: "3d render, cgi, painting, illustration, cartoon, fantasy, surreal, oversaturated, neon, artstation, monochrome, lowres, bad anatomy, worst quality, low quality"
+
+guidance:
+  variant: G
+  schedule_type: fixed
+  base_scale: 1.15
+  spatial_gating: true
+  confidence_mode: learned_spatial_gate
+  sigma_px: 24.0
+  c_min: 0.15
+  off_stroke_default: 0.55

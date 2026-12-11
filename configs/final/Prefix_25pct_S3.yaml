@@ -1,0 +1,42 @@
+run_id: Prefix_25pct_S3
+is_synthetic_fixture: false
+backend: diffusers_controlnet
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: /data/user_storage/ishaan/sketchbelief/manifests_final/fscoco_eval_S3_prefix_25pct_ready.jsonl
+output_dir: /data/user_storage/ishaan/sketchbelief/runs_final/Prefix_25pct_S3
+expected_cohort_size: 200
+base_model_id: stable-diffusion-v1-5/stable-diffusion-v1-5
+base_revision: main
+controlnet_id: lllyasviel/control_v11p_sd15_scribble
+controlnet_revision: main
+local_files_only: true
+scheduler: unipc
+device: cuda:0
+dtype: float16
+resolution: 512
+global_seed: 42
+seeds_per_sketch: 1
+num_inference_steps: 20
+guidance_scale: 7.5
+controlnet_conditioning_scale: 0.65
+prompt_regime: predicted_belief
+prompt_template: a photo, natural lighting, realistic
+fallback_prompt: a photo, natural lighting, realistic
+negative_prompt: 3d render, cgi, painting, illustration, cartoon, fantasy, surreal,
+  oversaturated, neon, artstation, monochrome, lowres, bad anatomy, worst quality,
+  low quality
+preprocessing:
+  resolution: 512
+  line_polarity: white_on_black
+  pad_mode: letterbox
+  binarize_threshold: null
+  source_polarity: auto
+guidance:
+  variant: S3_p25
+  schedule_type: fixed
+  spatial_gating: false
+  confidence_mode: all_ones
+  belief_sampling_mode: map
+  belief_temperature: 1.0
+  belief_top_k: 5

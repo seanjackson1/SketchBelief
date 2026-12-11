@@ -1,0 +1,26 @@
+dataset: fs_coco
+data_root: data/fs_coco
+seva_root: data/seva
+manifest_dir: artifacts/manifests
+report_path: artifacts/data_prep_report.json
+validation_report_path: artifacts/data_validation_report.json
+
+splits:
+  seed: 42
+  train_frac: 0.7
+  dev_frac: 0.1
+  eval_frac: 0.2
+
+cohorts:
+  smoke_n: 8
+  pilot_n: 24
+  eval_n: 200
+  seed: 42
+  stratify_key: null
+
+preprocessing:
+  resolution: 512
+  line_polarity: white_on_black
+  pad_mode: letterbox
+  binarize_threshold: null
+  source_polarity: auto

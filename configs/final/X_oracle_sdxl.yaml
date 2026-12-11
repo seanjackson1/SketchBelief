@@ -1,0 +1,39 @@
+run_id: X_oracle_sdxl
+is_synthetic_fixture: false
+backend: diffusers_controlnet_sdxl
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: artifacts/manifests/fscoco_eval_cohort.jsonl
+output_dir: /data/user_storage/ishaan/sketchbelief/runs_final/X_oracle_sdxl
+expected_cohort_size: 200
+base_model_id: stabilityai/stable-diffusion-xl-base-1.0
+base_revision: main
+controlnet_id: xinsir/controlnet-scribble-sdxl-1.0
+controlnet_revision: main
+variant: fp16
+local_files_only: true
+scheduler: euler
+device: cuda:0
+dtype: bfloat16
+resolution: 1024
+global_seed: 42
+seeds_per_sketch: 1
+num_inference_steps: 25
+guidance_scale: 7.0
+controlnet_conditioning_scale: 0.7
+prompt_regime: oracle_caption
+prompt_template: a photo, natural lighting, realistic
+negative_prompt: 3d render, cgi, painting, illustration, cartoon, fantasy, surreal,
+  oversaturated, neon, artstation, monochrome, lowres, bad anatomy, worst quality,
+  low quality
+preprocessing:
+  resolution: 1024
+  line_polarity: white_on_black
+  pad_mode: letterbox
+  binarize_threshold: null
+  source_polarity: auto
+guidance:
+  variant: X_oracle
+  schedule_type: fixed
+  spatial_gating: false
+  confidence_mode: all_ones

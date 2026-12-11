@@ -1,0 +1,37 @@
+run_id: s_semantic_belief
+is_synthetic_fixture: false
+backend: diffusers_controlnet
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: artifacts/manifests/fscoco_eval_cohort_with_beliefs.jsonl
+output_dir: artifacts/runs/s_semantic_belief
+expected_cohort_size: 200
+
+base_model_id: stable-diffusion-v1-5/stable-diffusion-v1-5
+base_revision: main
+controlnet_id: lllyasviel/control_v11p_sd15_scribble
+controlnet_revision: main
+local_files_only: true
+scheduler: unipc
+
+device: cuda:0
+dtype: float16
+resolution: 512
+global_seed: 42
+seeds_per_sketch: 1
+num_inference_steps: 20
+guidance_scale: 7.5
+controlnet_conditioning_scale: 0.6
+prompt_regime: predicted_belief
+prompt_template: "a photo of a {object}, {scene} setting, natural lighting, 35mm, realistic"
+fallback_prompt: "a photo, natural lighting, realistic"
+negative_prompt: "3d render, cgi, painting, illustration, cartoon, fantasy, surreal, oversaturated, neon, artstation, monochrome, lowres, bad anatomy, worst quality, low quality"
+
+guidance:
+  variant: S
+  schedule_type: fixed
+  spatial_gating: false
+  confidence_mode: all_ones
+  belief_temperature: 1.0
+  belief_top_k: 3
+  sample_once_per_image: true

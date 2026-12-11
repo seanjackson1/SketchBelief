@@ -1,0 +1,19 @@
+run_id: r_sketching_reality_replication
+is_synthetic_fixture: false
+backend: sketching_reality_upstream
+upstream_repo: https://github.com/AhmedBourouis/SketchingReality
+paper_arxiv_id: "2602.14648"
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: artifacts/manifests/fscoco_eval_cohort.jsonl
+output_dir: artifacts/runs/r_sketching_reality_replication
+expected_cohort_size: 475
+
+base_model_id: stabilityai/stable-diffusion-2-1
+sketch_encoder_ckpt: checkpoints/sketch_seg_best_miou.pth
+device: cuda:0
+dtype: float16
+resolution: 512
+global_seed: 42
+seeds_per_sketch: 1
+notes: "Requires upstream AhmedBourouis/SketchingReality repo, SD 2.1/SDXL weights, sketch_seg_best_miou.pth, and 475 FS-COCO test sketches."

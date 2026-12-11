@@ -1,0 +1,36 @@
+run_id: b1_scheduled_controlnet
+is_synthetic_fixture: false
+backend: diffusers_controlnet
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: artifacts/manifests/fscoco_eval_cohort.jsonl
+output_dir: artifacts/runs/b1_scheduled_controlnet
+expected_cohort_size: 200
+
+base_model_id: stable-diffusion-v1-5/stable-diffusion-v1-5
+base_revision: main
+controlnet_id: lllyasviel/control_v11p_sd15_scribble
+controlnet_revision: main
+local_files_only: true
+scheduler: unipc
+
+device: cuda:0
+dtype: float16
+resolution: 512
+global_seed: 42
+seeds_per_sketch: 1
+num_inference_steps: 20
+guidance_scale: 7.5
+controlnet_conditioning_scale: 0.6
+prompt_regime: generic_template
+prompt_template: "a photo, natural lighting, realistic"
+negative_prompt: "3d render, cgi, painting, illustration, cartoon, fantasy, surreal, oversaturated, neon, artstation, monochrome, lowres, bad anatomy, worst quality, low quality"
+
+guidance:
+  variant: B1
+  schedule_type: hard_cutoff
+  base_scale: 0.6
+  min_scale: 0.0
+  cutoff_fraction: 0.4
+  spatial_gating: false
+  confidence_mode: all_ones

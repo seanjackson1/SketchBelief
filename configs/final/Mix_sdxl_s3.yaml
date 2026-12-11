@@ -1,0 +1,50 @@
+# Same frozen temperature rule as Mix_sd15_s3. This file does not search a new schedule.
+run_id: Mix_sdxl_s3
+is_synthetic_fixture: false
+backend: diffusers_controlnet_sdxl
+dataset: fs_coco
+data_root: data/fs_coco
+manifest_path: /data/user_storage/ishaan/sketchbelief/manifests_final/fscoco_eval_475_S3_scores.jsonl
+output_dir: /data/user_storage/ishaan/sketchbelief/runs_final/Mix_sdxl_s3
+expected_cohort_size: 475
+base_model_id: stabilityai/stable-diffusion-xl-base-1.0
+base_revision: main
+controlnet_id: xinsir/controlnet-scribble-sdxl-1.0
+controlnet_revision: main
+variant: fp16
+local_files_only: true
+scheduler: euler
+device: cuda:0
+dtype: bfloat16
+resolution: 1024
+global_seed: 42
+seeds_per_sketch: 1
+num_inference_steps: 25
+guidance_scale: 7.0
+controlnet_conditioning_scale: 0.7
+prompt_regime: predicted_belief
+prompt_template: a photo, natural lighting, realistic
+fallback_prompt: a photo, natural lighting, realistic
+negative_prompt: 3d render, cgi, painting, illustration, cartoon, fantasy, surreal,
+  oversaturated, neon, artstation, monochrome, lowres, bad anatomy, worst quality,
+  low quality
+preprocessing:
+  resolution: 1024
+  line_polarity: white_on_black
+  pad_mode: letterbox
+  binarize_threshold: null
+  source_polarity: auto
+guidance:
+  variant: Mix_sdxl_s3
+  schedule_type: fixed
+  spatial_gating: false
+  confidence_mode: all_ones
+  belief_sampling_mode: mixture
+  belief_t_hot: 0.4
+  belief_t_cold: 0.0313
+  belief_u_hold: 0.3
+  belief_u_commit: 0.8
+  belief_dust_threshold: 0.02
+  belief_collapse_neff: 1.05
+  residual_policy: per_hypothesis
+  mixture_max_batch: 2

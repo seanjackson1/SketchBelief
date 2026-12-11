@@ -1,0 +1,41 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data, weights, and bulky outputs
+/data/
+artifacts/
+logs/
+sketchbelief_2afc_rater_packet.zip
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+
+# Secrets and local credentials
+.env
+.env.*
+*secret*
+*token*
+*.pem
+*.key
+
+# OS and IDE files
+.github/modernize/
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Generated analysis outputs
+/results/
